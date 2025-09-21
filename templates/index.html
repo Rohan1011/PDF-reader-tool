@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>PDF AI Analyzer</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>PDF AI Analyzer</h1>
+    <p>Upload a PDF and the app will send its text to your local LM Studio / OpenAI-compatible endpoint (configured with <code>MODEL_ENDPOINT</code> environment variable in the Flask app).</p>
+
+    <form id="uploadForm">
+      <label for="modelSelect">Model:</label>
+      <select id="modelSelect" style="width:100%;padding:6px;margin-bottom:8px;">
+        <option>Loading models...</option>
+      </select>
+
+      <input type="file" id="fileInput" accept="application/pdf" />
+      <button id="submitBtn" type="submit">Upload & Analyze</button>
+    </form>
+
+    <div id="status" class="card">Ready.</div>
+    <div id="result" class="card" style="white-space:pre-wrap;overflow:auto;max-height:60vh;"></div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
